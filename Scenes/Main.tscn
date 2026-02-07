@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0n2m6kbk5wwv"]
+
+[ext_resource type="Script" uid="uid://co4d4djgql74c" path="res://Scripts/Core/WorldController.cs" id="1_r150o"]
+[ext_resource type="TileSet" uid="uid://bg7rawned04hg" path="res://Assets/Tiles/DebugTileSet.tres" id="2_idj7w"]
+[ext_resource type="Script" uid="uid://bx1afklwl2x4o" path="res://Scripts/Generation/BiomeGrowthController.cs" id="2_jw32o"]
+[ext_resource type="Script" uid="uid://cl73cx8nc1wkt" path="res://Scripts/Generation/BiomeRuleset.cs" id="3_50glp"]
+[ext_resource type="Script" uid="uid://cikdpvxqc8h1v" path="res://Scripts/Debug/BiomeDebugRenderer.cs" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://bq6n1motmt0yi" path="res://Scripts/Debug/SeedLabelOverlay.cs" id="5_jw32o"]
+[ext_resource type="Script" uid="uid://d4krpgim1a4ns" path="res://Scripts/Debug/FreeCam2D.cs" id="6_v1gob"]
+
+[node name="BiomeArchitect" type="Node2D"]
+
+[node name="WorldController" type="Node" parent="." node_paths=PackedStringArray("_debugRenderer", "_seedLabelOverlay", "_biomeGrowthController", "_biomeRuleset")]
+script = ExtResource("1_r150o")
+_debugRenderer = NodePath("BiomeDebugRenderer")
+_seedLabelOverlay = NodePath("WorldGrid/SeedLabelOverlay")
+_biomeGrowthController = NodePath("BiomeGrowthController")
+_biomeRuleset = NodePath("BiomeRuleset")
+
+[node name="BiomeGrowthController" type="Node" parent="WorldController"]
+script = ExtResource("2_jw32o")
+
+[node name="BiomeRuleset" type="Node" parent="WorldController"]
+script = ExtResource("3_50glp")
+
+[node name="WorldGrid" type="Node2D" parent="WorldController"]
+
+[node name="RegionTileMapLayer" type="TileMapLayer" parent="WorldController/WorldGrid"]
+tile_set = ExtResource("2_idj7w")
+
+[node name="SeedTileMapLayer" type="TileMapLayer" parent="WorldController/WorldGrid"]
+z_index = 1
+tile_set = ExtResource("2_idj7w")
+
+[node name="SeedLabelOverlay" type="Node2D" parent="WorldController/WorldGrid" node_paths=PackedStringArray("_referenceLayer")]
+script = ExtResource("5_jw32o")
+_referenceLayer = NodePath("../SeedTileMapLayer")
+
+[node name="BiomeDebugRenderer" type="Node" parent="WorldController" node_paths=PackedStringArray("_regionLayer", "_seedLayer")]
+script = ExtResource("3_kln2b")
+_regionLayer = NodePath("../WorldGrid/RegionTileMapLayer")
+_seedLayer = NodePath("../WorldGrid/SeedTileMapLayer")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StepButton" type="Button" parent="UI"]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Advance Biome Growth"
+
+[node name="RunToggle" type="CheckButton" parent="UI"]
+offset_top = 50.0
+offset_right = 44.0
+offset_bottom = 74.0
+
+[node name="SeedLabel" type="Label" parent="UI"]
+offset_left = 200.0
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 27.0
+
+[node name="OverlaySettingsVBox" type="VBoxContainer" parent="UI"]
+offset_top = 100.0
+offset_right = 44.0
+offset_bottom = 140.0
+
+[node name="OverlayToggle" type="CheckButton" parent="UI/OverlaySettingsVBox"]
+layout_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("6_v1gob")
+
+[connection signal="pressed" from="UI/StepButton" to="WorldController" method="StepBiomeGrowth"]

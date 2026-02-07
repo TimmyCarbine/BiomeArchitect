@@ -1,0 +1,40 @@
+Base 0: Default #FFFFFF
+
+--- Regions ---
+Alt 1: Sky #8ECFFF
+Alt 2: Surface #7FC97F
+Alt 3: Underground #6B4F3F
+
+--- Sky Biomes ---
+Alt 10: Sky Meadow #B6F2C2
+Alt 11: Cloud Forest #7FB8A6
+Alt 12: Thunderstorm Fields #4A5D73
+Alt 13: Rainbow Archipelago #C77DFF
+Alt 14: Astral Plane #5E2B97
+
+--- Surface Biomes ---
+Alt 30: Prairie #C9E265
+Alt 31: Temperate Forest #2E8B57
+Alt 32: Sandy Desert #E8D39E
+Alt 33: Rolling Tundra #AFC6C8
+Alt 34: Coral Reef #FF6F91
+Alt 35: Oasis #2EC4B6
+Alt 36: Coniferious Forest #1F6F43
+Alt 37: Meadow #9BE564
+Alt 38: Glacial Plains #D6F0FF
+Alt 39: Plasma Fields #FF4D6D
+
+--- Underground Biomes ---
+Alt 60: Crystal Caverns #8BE9FD
+Alt 61: Mushroom Caves #B5179E
+Alt 62: Frozen Tundra #BFD7EA
+Alt 63: Subterrainean Swamp #556B2F
+Alt 64: Toxic Caverns #7CFF00
+Alt 65: Lava Tubes #FF4500
+Alt 66: Abyssal Forest #0B3C49
+Alt 67: Aether Tunnels #7F7EFF
+Alt 68: Sulphur Pits #E6C229
+Alt 69: Underground Ocean #003F88
+Alt 70: Subterrainean River #2A9DF4
+Alt 71: Dark Desert #4A3B2A
+
